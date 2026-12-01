@@ -144,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       supabaseClient = window.supabase.createClient(
         "https://txqqfiphdsuedwcrvjjs.supabase.co",
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ0eHFxZmlwaGRzdWVkd2NydmpqcyIsInJlZiI6InR4cXFmaXBoZHN1ZWR3Y3J2ampzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1OTIzOTQsImV4cCI6MjA5MjE2ODM5NH0.csgtDlFliEZzNgntm3IT99IEOXFjHTV3xqFP_3DJNWc"
+        "sb_publishable_vAl9_2mj6xGgSpROT9nRfA_wFGxIC-R"
       );
     } catch (error) {
       console.error("تعذر تهيئة Supabase:", error);
