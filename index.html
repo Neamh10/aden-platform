@@ -1,429 +1,186 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <title> سفراء الزمن</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal&display=swap" rel="stylesheet">
-  
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- saved from url=(0038)#home -->
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8">
 
-  <link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="brandName">سفراء الزمن</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0077be">
 </head>
+
 <body>
 
-    
-    
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-  if (window.location.hash) {
-    const target = document.querySelector(window.location.hash);
-    if (target) {
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: "smooth" });
-      }, 300);
-    }
-  }
-});
-</script>
-<!-- ===== NAVBAR ===== -->
+<!-- NAVBAR -->
 <nav class="navbar">
-  <h2>    </h2>
-  <ul>
-    <li><a href="#home">الرئيسية</a></li>
-    <li><a href="#experiences">تجارب الزوار</a></li>
-    <li><a href="#survey">استبيان</a></li>
-    <li><a href="#services">الخدمات</a></li>
-  </ul>
+<div class="logo">
+  <i class="fas fa-compass"></i>
+  <span data-i18n="brandName">سفراء الزمن</span>
+</div>
+<ul>
+<li><a href="#home" data-i18n="homeNav">الرئيسية</a></li>
+<li><a href="#places" data-i18n="placesNav">الأماكن القريبة</a></li>
+<li><a href="#exp" data-i18n="experienceNav">شارك تجربتك</a></li>
+<li><a href="#footer" data-i18n="contactNav">تواصل معنا</a></li>
+</ul>
+<div class="language-switch" role="group" aria-label="اختيار لغة الصفحة">
+  <button type="button" data-language="ar" class="active" aria-pressed="true">عربي</button>
+  <button type="button" data-language="en" aria-pressed="false">English</button>
+</div>
 </nav>
 
-<!-- ===== HERO ===== -->
+    
+<!-- HERO -->
 <section id="home" class="hero">
-  <div class="hero-overlay">
-    <h1>اكتشف سحر عدن التاريخية</h1>
-    <p>مدينة البحر والتاريخ والحضارة</p>
-    <a href="#landmarks" class="btn-primary">استكشف المعالم</a>
-      
-  </div>
+<div class="hero-overlay">
+<h1 data-i18n="heroTitle">اكتشف سحر عدن</h1>
+<a href="#exp" class="btn-primary" data-i18n="startButton">ابدأ</a>
+</div>
 </section>
+    
+    <!-- ===== NEARBY PLACES ===== -->
+<section id="places" class="section">
+<h2 class="section-title" data-i18n="placesTitle">الأماكن القريبة</h2>
 
-<!-- ===== LANDMARKS ===== -->
-<section id="landmarks" class="section">
-  <h2 class="section-title">المعالم السياحية</h2>
+<div class="places">
 
-<div class="card">
-<img src="images/f.jpg" alt="قلعة صيرة">
-  <h3>قلعة صيرة</h3>
-  <p>
-    حصن تاريخي يقع فوق تلة صخرية في جزيرة صيرة، يطل على 
-    ميناء عدن ويُعد من أهم المعالم التاريخية في المدينة.
-  </p>
-  <a href="C:\Users\User\Desktop\platform\" 
-     target="_blank" class="btn-map">عرض على الخرائط</a>
+<div class="place-card">
+<img src="./images/5.jpg">
+
+    <div class="place-content">
+<h3 data-i18n="adenMall">عدن مول</h3>
+<p data-i18n="adenMallDesc">أشهر مركز تسوق في عدن</p>
+<a href="https://maps.google.com/?q=%D8%B9%D8%AF%D9%86+%D9%85%D9%88%D9%84" data-map-ar="عدن مول" data-map-en="Aden Mall" target="_blank" class="place-btn" data-i18n="mapButton">عرض على الخريطة</a>
+</div>
 </div>
 
-<div class="card">
-<img src="images/t.jpg" alt="صهاريج عدن">
-  <h3>صهاريج عدن</h3>
-  <p>
-    منظومة خزانات مياه تاريخية منحوتة في الصخور في وادي الطويلة، 
-    استخدمت لتجميع مياه الأمطار وحماية المدينة من الفيضانات.
-  </p>
-  <a href="C:\Users\User\Desktop\platform\" 
-     target="_blank" class="btn-map">عرض على الخرائط</a>
+<div class="place-card">
+<img src="./images/t.jpg">
+    <div class="place-content">
+<h3 data-i18n="adenCisterns">صهاريج عدن</h3>
+<p data-i18n="cisternsDesc">معلم تاريخي شهير في كريتر</p>
+<a href="https://maps.google.com/?q=%D8%B5%D9%87%D8%A7%D8%B1%D9%8A%D8%AC+%D8%B9%D8%AF%D9%86" data-map-ar="صهاريج عدن" data-map-en="Aden Cisterns" target="_blank" class="place-btn" data-i18n="mapButton">عرض على الخريطة</a>
+</div>
 </div>
 
-    </section> 
-    
-<section id="nearby-places">
-  <h4>أماكن قريبة</h4>
-
-
-
-<!-- حديقة صيرة -->
-<a
-  href="https://www.google.com/maps/search/?api=1&query=حديقة+صيرة+عدن"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/1.jpeg" alt="حديقة صيرة">
-  <div class="nearby-info">
-    <h5>حديقة صيرة</h5>
-    <p>مساحة خضراء مطلة على البحر للاسترخاء والتنزه.</p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-
-<!-- مطعم تاج  صيرة -->
-<a
-  href="https://www.google.com/maps/search/?api=1&query=مطعم+صيرة+عدن"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/3.jpg" alt="مطعم صيرة">
-  <div class="nearby-info">
-    <h5>مطعم تاج صيرة</h5>
-    <p>أشهر مطاعم المأكولات البحرية التقليدية.</p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-
-<!-- ممشى حديقة صيرة  -->
-<a
-  href="https://www.google.com/maps/search/?api=1&query=Sirah+Seafront+Aden"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/7.jpeg" alt="ممشى البحر">
-  <div class="nearby-info">
-    <h5>ممشى حديقة صيرة</h5>
-    <p>ممشى بحري بإطلالة جميلة ومناسب للمشي مساءً.</p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-
-    <!--  مطعم الشراع -->
-    <a
-  href="https://www.google.com/maps/search/?api=1&query=حديقة+صيرة+عدن"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/2 (3).jpg" alt="حديقة صيرة">
-  <div class="nearby-info">
-    <h5> مطعم الشراع</h5>
-    <p>اشهر مطاعم المأكولات البحرية في مديريه صيرة.</p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-    
-        <!--  ملاهي فن سيتي  -->
-    <a
-  href="https://www.google.com/maps/search/?api=1&query=حديقة+صيرة+عدن"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/6.jpg" alt="حديقة صيرة">
-  <div class="nearby-info">
-    <h5> ملاهي فن سيتي</h5>
-    <p>مدينة الالعاب ترفيهيه  </p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-
-    <!-- عدن مول -->
-<a
-  href="https://www.google.com/maps/search/?api=1&query=Aden+Mall"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/5.jpg" alt="عدن مول">
-  <div class="nearby-info">
-    <h5>عدن مول</h5>
-    <p>مركز تسوق حديث يضم مطاعم ومقاهي عالمية.</p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-
-
-    <!-- حديقة عدن مول-->
-<a
-  href="https://www.google.com/maps/search/?api=1&query=Fun+Land+Aden"
-  target="_blank"
-  class="nearby-item"
->
-  <img src="images/4.jpg" alt="بوابة فان لاند">
-  <div class="nearby-info">
-    <h5>حديقة عدن مول</h5>
-    <p> مساحة خضراء مطلة على البحر للاسترخاء والتنزه تحتوي علئ الالعاب و اماكن للاستمتاع.</p>
-  </div>
-  <div class="map-icon">
-    <i class="fa-solid fa-location-dot"></i>
-  </div>
-</a>
-
-</section>
-    
-<!-- ===== EXPERIENCES ===== -->
-<section id="experiences" class="section alt">
-  <h2 class="section-title">تجارب الزوار</h2>
-  <p class="section-desc">
-    شارك تجربتك وصورتك وساعد الآخرين على اكتشاف جمال عدن
-  </p>
-
-  <button class="primary-btn" onclick="openExperienceModal()">
-     شارك تجربتك
-  </button>
-
-<div class="gallery" id="gallery">
-    <!-- Card Example -->
-    <div class="gallery-card">
-      <img src="https://via.placeholder.com/300x200" alt="">
-      <div class="card-content">
-        <h4>قلعة صيرة</h4>
-        <p>مكان تاريخي رائع بإطلالة جميلة على البحر</p>
-        <span>— أحمد</span>
-      </div>
-    </div>
-
-    <div class="gallery-card">
-      <img src="https://via.placeholder.com/300x200" alt="">
-      <div class="card-content">
-        <h4>صهاريج عدن</h4>
-        <p>تجربة مدهشة وتاريخ عريق</p>
-        <span>— سارة</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-    <!-- ===== EXPERIENCE MODAL ===== -->
-<div id="experienceModal" class="modal">
-  <div class="modal-content">
-    <span class="close" onclick="closeExperienceModal()">×</span>
-
-    <h3>مشاركة تجربة سياحية</h3>
-
-    <form id="experienceForm">
-      <input type="text" name="name" placeholder="اسمك" required>
-
-      <input type="text" name="place" placeholder="اسم المكان" required>
-
-      <input type="file" name="media" accept="image/*,video/*" required>
-
-      <textarea name="comment" rows="4"
-        placeholder="اكتب تجربتك حول هذا المكان..."
-        required></textarea>
-
-      <button type="submit" class="primary-btn">
-        نشر التجربة
-      </button>
-    </form>
-  </div>
+<div class="place-card">
+    <img src="./images/2%20(3).jpg">
+<div class="place-content">
+<h3 data-i18n="shiraaRestaurant">مطعم الشراع</h3>
+<p data-i18n="restaurantDesc">مطعم مميز بإطلالة بحرية رائعة</p>
+<a href="https://maps.google.com/?q=%D9%85%D8%B7%D8%B9%D9%85+%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%B9+%D8%B9%D8%AF%D9%86" data-map-ar="مطعم الشراع عدن" data-map-en="Al Shiraa Restaurant Aden" target="_blank" class="place-btn" data-i18n="mapButton">عرض على الخريطة</a>
+</div>
 </div>
 
-<!-- ===== SURVEY ===== -->
-<section id="survey" class="section">
-  <h2 class="section-title">استبيان تقييم النظام</h2>
-  <p style="text-align:center;max-width:600px;margin:auto">
-    يهمنا رأيك لتحسين خدمات النظام وتطوير تجربة المستخدم
-  </p>
-
-  <form class="survey-form">
-    
-    <label>الاسم (اختياري)</label>
-    <input type="text" name="user_name" placeholder="اكتب اسمك">
-
-    <label>تاريخ استخدام النظام</label>
-    <input type="date" name="usage_date">
-
-    <label>مدى سهولة استخدام النظام</label>
-    <select name="ease_of_use" required>
-      <option value="">اختر التقييم</option>
-      <option value="1">⭐</option>
-      <option value="2">⭐⭐</option>
-      <option value="3">⭐⭐⭐</option>
-      <option value="4">⭐⭐⭐⭐</option>
-      <option value="5">⭐⭐⭐⭐⭐</option>
-    </select>
-
-    <label>مدى فائدة الخدمات المقدمة</label>
-    <select name="service_quality" required>
-      <option value="">اختر التقييم</option>
-      <option value="1">⭐</option>
-      <option value="2">⭐⭐</option>
-      <option value="3">⭐⭐⭐</option>
-      <option value="4">⭐⭐⭐⭐</option>
-      <option value="5">⭐⭐⭐⭐⭐</option>
-    </select>
-
-    <label>هل ساعدك النظام في اتخاذ قرارك؟</label>
-    <select name="decision_help">
-      <option value="yes">نعم</option>
-      <option value="somewhat">إلى حد ما</option>
-      <option value="no">لا</option>
-    </select>
-
-    <label>صف تجربتك أو اكتب اقتراحاتك</label>
-    <textarea 
-      name="user_feedback" 
-      rows="4"
-      placeholder="تجربتك مع الحجز، الإشعارات، أو الأماكن القريبة..."
-      required></textarea>
-
-    <button type="submit">إرسال التقييم</button>
-  </form>
+</div>
 </section>
 
-<!-- ===== SERVICES ===== -->
-<section id="services" class="section alt">
-  <h2 class="section-title">دليل الخدمات المميزة</h2>
-  <p class="section-desc">أماكن موثوقة بتقييمات عالية وثابتة</p>
 
-  <!-- Tabs -->
-  <div class="services-tabs">
-    <button class="tab active" data-filter="all">الكل</button>
-    <button class="tab" data-filter="hotel">فنادق</button>
-    <button class="tab" data-filter="restaurant">مطاعم</button>
-    <button class="tab" data-filter="mall">مولات</button>
-    <button class="tab" data-filter="shop">متاجر</button>
-  </div>
+<!-- EXPERIENCES -->
+<section id="exp" class="section">
+<h2 class="section-title" data-i18n="shareTitle">شارك تجربتك</h2>
 
-  <!-- Cards -->
-  <div class="services-grid">
-    
-    <!-- Hotel -->
-    <div class="service-card hotel">
-      <span class="badge">⭐ 4.5</span>
-      <i class="fa-solid fa-hotel icon"></i>
-      <h4>فندق كورال باي</h4>
-      <p>فندق فاخر بتقييم ثابت وخدمة مميزة</p>
+<button class="primary-btn" id="openBtn" data-i18n="addExperience">إضافة تجربة</button>
+
+<div id="gallery" class="gallery"></div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+
+<h3 style="text-align:center" data-i18n="modalTitle">شاركنا تجربتك</h3>
+
+<form id="form">
+<input type="text" id="name" placeholder="اسمك" data-i18n-placeholder="namePlaceholder" required="">
+<input type="text" id="place" placeholder="المكان" data-i18n-placeholder="placePlaceholder" required="">
+
+<div id="uploadBox" data-i18n="uploadPrompt">اضغط لاختيار صورة</div>
+<input type="file" id="file" accept="image/*" hidden="">
+
+<img id="preview">
+
+<textarea id="comment" placeholder="تعليقك" data-i18n-placeholder="commentPlaceholder" required=""></textarea>
+
+<button type="submit" class="primary-btn" data-i18n="publishButton">نشر</button>
+</form>
+
+</div>
+</div>
+
+<!-- SURVEY -->
+<form id="surveyForm" class="survey-form">
+<input type="text" name="name" placeholder="اسمك" data-i18n-placeholder="namePlaceholder" required="">
+<input type="hidden" name="rating" id="ratingValue">
+
+<textarea name="msg" placeholder="رأيك" data-i18n-placeholder="feedbackPlaceholder" required=""></textarea>
+
+<button class="primary-btn" data-i18n="sendButton">إرسال</button>
+  <div id="expMsg" class="form-message"></div>
+<p id="successMsg" data-i18n="surveySuccess" style="display:none;color:green;text-align:center">
+✅ تم إرسال ردك بنجاح شكراً لك
+</p>
+
+</form>
+    <!-- ===== TOUR GUIDE SECTION ===== -->
+<section class="guide-section">
+  <h2 class="section-title" data-i18n="guideTitle">استكشف عدن</h2>
+
+  <div class="guide-grid">
+
+    <div class="guide-item">
+      <i class="fas fa-utensils"></i>
+      <h4 data-i18n="restaurants">مطاعم</h4>
+      <span data-i18n="restaurantCount">24 مكان</span>
     </div>
 
-    <div class="service-card hotel">
-      <span class="badge">⭐ 4.3</span>
-      <i class="fa-solid fa-hotel icon"></i>
-      <h4>فندق عدن مول</h4>
-      <p>موقع ممتاز وخدمات راقية</p>
+    <div class="guide-item">
+      <i class="fas fa-hotel"></i>
+      <h4 data-i18n="hotels">فنادق</h4>
+      <span data-i18n="hotelCount">12 فندق</span>
     </div>
 
-    <!-- Restaurants -->
-    <div class="service-card restaurant">
-      <span class="badge">⭐ 4.6</span>
-      <i class="fa-solid fa-utensils icon"></i>
-      <h4>مطعم الشراع</h4>
-      <p>مأكولات بحرية مشهورة</p>
+    <div class="guide-item">
+      <i class="fas fa-landmark"></i>
+      <h4 data-i18n="landmarks">معالم أثرية</h4>
+      <span data-i18n="landmarkCount">8 مواقع</span>
     </div>
 
-    <div class="service-card restaurant">
-      <span class="badge">⭐ 4.4</span>
-      <i class="fa-solid fa-utensils icon"></i>
-      <h4>مطعم ريمبو</h4>
-      <p>أكلات عالمية بجودة عالية</p>
+    <div class="guide-item">
+      <i class="fas fa-shopping-cart"></i>
+      <h4 data-i18n="supermarkets">سوبرماركت</h4>
+      <span data-i18n="supermarketCount">15 متجر</span>
     </div>
 
-    <!-- Mall -->
-    <div class="service-card mall">
-      <span class="badge">⭐ 4.5</span>
-      <i class="fa-solid fa-store icon"></i>
-      <h4>عدن مول</h4>
-      <p>تسوق، مطاعم، وترفيه</p>
-    </div>
-
-    <!-- Shop -->
-    <div class="service-card shop">
-      <span class="badge">⭐ 4.2</span>
-      <i class="fa-solid fa-bag-shopping icon"></i>
-      <h4>متاجر كريتر</h4>
-      <p>منتجات محلية وأسعار مناسبة</p>
+    <div class="guide-item">
+      <i class="fas fa-coffee"></i>
+      <h4 data-i18n="cafes">كافيهات</h4>
+      <span data-i18n="cafeCount">18 كافيه</span>
     </div>
 
   </div>
-</section>
+</section> 
 
+<!-- FOOTER -->
 <footer id="footer">
-  <div class="footer-container">
-
-    <!-- About -->
-    <div class="footer-col">
-      <h3>عن المنصة</h3>
-      <p>
-        منصة سياحية رقمية تهدف إلى إبراز جمال عدن
-        ومساعدة الزوار على اكتشاف أفضل الأماكن.
-      </p>
-    </div>
-
-    <!-- Contact -->
-    <div class="footer-col">
-      <h3>تواصل معنا</h3>
-      <p><i class="fa-solid fa-phone"></i> 777777777</p>
-      <p><i class="fa-solid fa-envelope"></i> info@aden.tour</p>
-      <p><i class="fa-solid fa-location-dot"></i> عدن – اليمن</p>
-    </div>
-
-    <!-- Social -->
-   <div class="social-icons">
-  <a href="https://www.facebook.com/aden.tour" target="_blank" aria-label="Facebook">
-    <i class="fa-brands fa-facebook-f"></i>
-  </a>
-
-  <a href="https://www.instagram.com/aden.tour" target="_blank" aria-label="Instagram">
-    <i class="fa-brands fa-instagram"></i>
-  </a>
-
-  <a href="https://twitter.com/aden_tour" target="_blank" aria-label="X">
-    <i class="fa-brands fa-x-twitter"></i>
-  </a>
-
-  <a href="https://www.youtube.com/@adenTour" target="_blank" aria-label="YouTube">
-    <i class="fa-brands fa-youtube"></i>
-  </a>
+<p class="footer-copy">
+  <span class="footer-copy-ar" lang="ar" dir="rtl">© 2026 <span data-i18n="brandName">سفراء الزمن</span></span>
+  <span class="footer-copy-en" lang="en" dir="ltr"><span data-i18n="brandName">سفراء الزمن</span> © 2026</span>
+</p>
+<div class="social">
+<i class="fab fa-facebook"></i>
+<i class="fab fa-instagram"></i>
+<i class="fab fa-twitter"></i>
 </div>
-
-
-  </div>
-
-  <!-- Centered Copyright -->
-  <div class="footer-copy">
-    © 2026 سفراء الزمن — جميع الحقوق محفوظة
-  </div>
 </footer>
-
-
-<script src="script.js"></script>
+<!-- حمّل JavaScript الخاص بالموقع أولاً؛ تهيئة اللغة مستقلة عن Supabase -->
+<script src="script.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 </body>
 </html>
