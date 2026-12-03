@@ -135,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const surveyForm = document.getElementById("surveyForm");
   const ratingValue = document.getElementById("ratingValue");
   const successMsg = document.getElementById("successMsg");
-
   let imageFile = null;
   let supabaseClient = null;
 
