@@ -1,19 +1,41 @@
 
 /* =========================================================
    ADEN PLATFORM - MAIN SCRIPT
-   Supports Arabic/English, experience publishing, gallery,
-   Supabase Storage + Database, and the feedback form.
+   Supabase publishable-key configuration for browser use.
+   Never place the sb_secret key in this file.
    ========================================================= */
-
-/* ================= SUPABASE CONFIGURATION ================= */
 const SUPABASE_URL = "https://txqqfiphdsuedwcrvjjs.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vAl9_2mj6xGgSpROT9nRfA_wFGxIC-R";
+console.info("Aden Platform script loaded: v2026.12.13.2");
 
-// Public anon key. Never use service_role/secret in frontend code.
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4cXFmaXBoZHN1ZWR3Y3J2ampzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1OTIzOTQsImV4cCI6MjA5MjE2ODM5NH0.csgtDlFliEZzNgntm3IT99IEOXFjHTV3xqFP_3DJNWc";
+/*
+  Publishable keys are not JWTs. Supabase expects them in the apikey
+  header only. Remove the SDK's matching default Bearer header while
+  preserving any other Authorization value if one is ever present.
+*/
+function supabasePublicFetch(input, init = {}) {
+  const requestHeaders =
+    typeof Request !== "undefined" && input instanceof Request
+      ? input.headers
+      : undefined;
+  const headers = new Headers(requestHeaders || undefined);
 
-console.info("Aden Platform script loaded: v2026.12.13.1");
+  new Headers(init.headers || {}).forEach((value, key) => {
+    headers.set(key, value);
+  });
 
-/* ================= TRANSLATIONS ================= */
+  if (!headers.has("apikey")) {
+    headers.set("apikey", SUPABASE_PUBLISHABLE_KEY);
+  }
+
+  if (headers.get("Authorization") === `Bearer ${SUPABASE_PUBLISHABLE_KEY}`) {
+    headers.delete("Authorization");
+  }
+
+  return fetch(input, { ...init, headers });
+}
+
+/* ===== ARABIC / ENGLISH TRANSLATIONS ===== */
 const adenTranslations = {
   brandName: ["سفراء الزمن", "Sufara Alzaman"],
   homeNav: ["الرئيسية", "Home"],
@@ -106,17 +128,16 @@ window.applyAdenLanguage = function (language) {
   try {
     localStorage.setItem("aden-page-language", lang);
   } catch (error) {
-    // Continue language switching if browser storage is unavailable.
+    // يستمر تبديل اللغة حتى إذا منع المتصفح التخزين المحلي.
   }
 };
 
-/* Initialize the language switch independently from Supabase. */
+/* تهيئة زر اللغة فور تحميل ملف JavaScript، دون انتظار Supabase. */
 function initAdenLanguageSwitch() {
   const switcher = document.querySelector(".language-switch");
 
   if (switcher && !switcher.dataset.languageReady) {
     switcher.dataset.languageReady = "true";
-
     switcher.addEventListener("click", (event) => {
       const button = event.target.closest("button[data-language]");
       if (!button || !switcher.contains(button)) return;
@@ -133,7 +154,7 @@ if (document.readyState === "loading") {
   initAdenLanguageSwitch();
 }
 
-/* ================= PAGE FEATURES ================= */
+/* ===== PAGE FEATURES ===== */
 document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("modal");
   const openBtn = document.getElementById("openBtn");
@@ -154,13 +175,34 @@ document.addEventListener("DOMContentLoaded", () => {
   let previewObjectUrl = null;
   let supabaseClient = null;
 
-  /* Create the Supabase client with the public anon key using default headers. */
+  function getSafeImageExtension(file) {
+    const extensions = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp",
+      "image/gif": "gif",
+      "image/avif": "avif",
+      "image/bmp": "bmp",
+      "image/x-ms-bmp": "bmp"
+    };
+    return extensions[file.type] || "img";
+  }
+
+  function clearPreviewUrl() {
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+  }
+
+  /* Initialize Supabase with the public publishable key. */
   if (window.supabase && typeof window.supabase.createClient === "function") {
     try {
       supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
-        SUPABASE_ANON_KEY,
+        SUPABASE_PUBLISHABLE_KEY,
         {
+          global: { fetch: supabasePublicFetch },
           auth: {
             persistSession: false,
             autoRefreshToken: false,
@@ -176,18 +218,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showMessage(message, type = "success") {
-    if (!expMsg) {
-      if (type === "error") window.alert(message);
-      return;
-    }
-
+    if (!expMsg) return;
     expMsg.textContent = message;
     expMsg.className = "form-message " + type;
     expMsg.style.display = "block";
-
     window.setTimeout(() => {
       expMsg.style.display = "none";
-    }, 5000);
+    }, 3000);
   }
 
   function addCard(name, place, comment, image) {
@@ -197,44 +234,22 @@ document.addEventListener("DOMContentLoaded", () => {
     card.className = "gallery-card";
 
     const imageElement = document.createElement("img");
-    imageElement.src = image || "";
+    imageElement.src = image;
     imageElement.alt = place || "";
-    imageElement.loading = "lazy";
 
     const content = document.createElement("div");
     content.className = "card-content";
 
     const placeHeading = document.createElement("h4");
-    placeHeading.textContent = place || "";
-
+    placeHeading.textContent = place;
     const commentParagraph = document.createElement("p");
-    commentParagraph.textContent = comment || "";
-
+    commentParagraph.textContent = comment;
     const nameSpan = document.createElement("span");
-    nameSpan.textContent = name || "";
+    nameSpan.textContent = name;
 
     content.append(placeHeading, commentParagraph, nameSpan);
     card.append(imageElement, content);
     gallery.prepend(card);
-  }
-
-  function clearPreviewUrl() {
-    if (previewObjectUrl) {
-      URL.revokeObjectURL(previewObjectUrl);
-      previewObjectUrl = null;
-    }
-  }
-
-  function getSafeImageExtension(file) {
-    const mimeToExtension = {
-      "image/jpeg": "jpg",
-      "image/png": "png",
-      "image/webp": "webp",
-      "image/gif": "gif",
-      "image/avif": "avif"
-    };
-
-    return mimeToExtension[file.type] || "jpg";
   }
 
   if (openBtn && modal) {
@@ -251,7 +266,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (uploadBox && fileInput && preview) {
     uploadBox.addEventListener("click", () => fileInput.click());
-
     fileInput.addEventListener("change", () => {
       imageFile = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
       if (!imageFile) return;
@@ -270,7 +284,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ================= PUBLISH EXPERIENCE ================= */
   if (form) {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -280,117 +293,75 @@ document.addEventListener("DOMContentLoaded", () => {
       const comment = commentInput ? commentInput.value.trim() : "";
 
       if (!name || !place || !comment) {
-        window.alert(window.adenText("أكمل جميع الحقول", "Please complete all fields."));
+        alert(window.adenText("أكمل جميع الحقول", "Please complete all fields."));
         return;
       }
 
       if (!imageFile) {
-        window.alert(window.adenText("ارفع صورة", "Please upload an image."));
+        alert(window.adenText("ارفع صورة", "Please upload an image."));
         return;
       }
 
       if (!supabaseClient) {
-        showMessage(
-          window.adenText(
-            "تعذر الاتصال بخدمة النشر. تحقق من اتصال الإنترنت ثم أعد المحاولة.",
-            "The publishing service is unavailable. Check your internet connection and try again."
-          ),
-          "error"
-        );
+        showMessage(window.adenText(
+          "تعذر الاتصال بخدمة النشر. تحقق من اتصال الإنترنت ثم أعد المحاولة.",
+          "The publishing service is unavailable. Check your internet connection and try again."
+        ), "error");
         return;
       }
 
-      const submitButton = form.querySelector('button[type="submit"]');
-      const originalButtonText = submitButton ? submitButton.textContent : "";
-
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = window.adenText("جارٍ النشر...", "Publishing...");
-      }
-
       try {
-        /*
-          Use a generated English/ASCII filename instead of the original
-          filename. The Arabic experience title remains in the database.
-        */
+        // Use an ASCII-only generated filename; keep the experience text in the database.
         const extension = getSafeImageExtension(imageFile);
         const randomPart = Math.random().toString(36).slice(2, 10);
         const fileName = `${Date.now()}-${randomPart}.${extension}`;
-
-        const uploadOptions = {
-          cacheControl: "3600",
-          upsert: false
-        };
-        if (imageFile.type) uploadOptions.contentType = imageFile.type;
-
         const { error: uploadError } = await supabaseClient
           .storage
           .from("experiences")
-          .upload(fileName, imageFile, uploadOptions);
-
+          .upload(fileName, imageFile, {
+            cacheControl: "3600",
+            upsert: false,
+            contentType: imageFile.type || "application/octet-stream"
+          });
         if (uploadError) throw uploadError;
 
-        const { data: publicUrlData } = supabaseClient
-          .storage
-          .from("experiences")
-          .getPublicUrl(fileName);
-
-        const imageUrl = publicUrlData?.publicUrl;
-        if (!imageUrl) {
-          throw new Error("تعذر إنشاء رابط عام للصورة.");
-        }
+        const { data } = supabaseClient
+          .storage.from("experiences").getPublicUrl(fileName);
+        const imageUrl = data.publicUrl;
 
         const { error: dbError } = await supabaseClient
           .from("experiences")
-          .insert([
-            {
-              user_name: name,
-              place: place,
-              comment: comment,
-              image_url: imageUrl
-            }
-          ]);
-
+          .insert([{
+            user_name: name,
+            place: place,
+            comment: comment,
+            image_url: imageUrl
+          }]);
         if (dbError) throw dbError;
 
         addCard(name, place, comment, imageUrl);
         form.reset();
-        imageFile = null;
         clearPreviewUrl();
-
         if (preview) {
           preview.removeAttribute("src");
           preview.style.display = "none";
         }
-
+        imageFile = null;
         if (modal) modal.style.display = "none";
-
-        showMessage(
-          window.adenText(
-            "✅ تم نشر تجربتك شكراً لتفاعلك",
-            "✅ Your experience has been published. Thank you for sharing!"
-          )
-        );
+        showMessage(window.adenText(
+          "✅ تم نشر تجربتك شكراً لتفاعلك",
+          "✅ Your experience has been published. Thank you for sharing!"
+        ));
       } catch (error) {
         console.error("خطأ أثناء نشر التجربة:", error?.message || error, error);
-
-        showMessage(
-          window.adenText(
-            `❌ تعذر نشر التجربة: ${error?.message || "خطأ غير معروف"}`,
-            `❌ Could not publish the experience: ${error?.message || "Unknown error"}`
-          ),
-          "error"
-        );
-      } finally {
-        if (submitButton) {
-          submitButton.disabled = false;
-          submitButton.textContent = originalButtonText;
-        }
+        showMessage(window.adenText(
+          `❌ تعذر نشر التجربة: ${error?.message || "خطأ غير معروف"}`,
+          `❌ Could not publish the experience: ${error?.message || "Unknown error"}`
+        ), "error");
       }
     });
   }
 
-  /* ================= LOAD EXPERIENCES ================= */
   async function loadExperiences() {
     if (!supabaseClient || !gallery) return;
 
@@ -401,31 +372,29 @@ document.addEventListener("DOMContentLoaded", () => {
         .order("created_at", { ascending: false });
 
       if (error) throw error;
-
       gallery.replaceChildren();
       (data || []).forEach((item) => {
         addCard(item.user_name, item.place, item.comment, item.image_url);
       });
     } catch (error) {
-      console.error("تعذر تحميل التجارب:", error?.message || error, error);
+      console.error("تعذر تحميل التجارب:", error);
     }
   }
 
   loadExperiences();
 
-  /* ================= STAR RATING ================= */
+  /* ===== STAR RATING (إذا كانت عناصر التقييم موجودة) ===== */
   document.querySelectorAll(".rating span").forEach((star) => {
     star.addEventListener("click", () => {
       document.querySelectorAll(".rating span").forEach((item) => {
         item.classList.remove("active");
       });
-
       star.classList.add("active");
       if (ratingValue) ratingValue.value = star.dataset.rate || "";
     });
   });
 
-  /* ================= SURVEY SUBMISSION ================= */
+  /* ===== SURVEY SUBMISSION ===== */
   if (surveyForm) {
     surveyForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -437,10 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
           headers: { Accept: "application/json" }
         });
 
-        if (!response.ok) {
-          throw new Error(`Survey submission failed (${response.status})`);
-        }
-
+        if (!response.ok) throw new Error("Survey submission failed");
         if (successMsg) successMsg.style.display = "block";
         surveyForm.reset();
 
@@ -448,13 +414,11 @@ document.addEventListener("DOMContentLoaded", () => {
           if (successMsg) successMsg.style.display = "none";
         }, 3000);
       } catch (error) {
-        console.error("تعذر إرسال الاستبيان:", error?.message || error, error);
-        window.alert(
-          window.adenText(
-            "تعذر إرسال الرد. تحقق من اتصال الإنترنت وحاول مرة أخرى.",
-            "Your response could not be sent. Check your internet connection and try again."
-          )
-        );
+        console.error("تعذر إرسال الاستبيان:", error);
+        alert(window.adenText(
+          "تعذر إرسال الرد. تحقق من اتصال الإنترنت وحاول مرة أخرى.",
+          "Your response could not be sent. Check your internet connection and try again."
+        ));
       }
     });
   }
