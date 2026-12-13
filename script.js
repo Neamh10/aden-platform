@@ -1,3 +1,4 @@
+
 /* =========================================================
    ADEN PLATFORM - MAIN SCRIPT
    Supports Arabic/English, experience publishing, gallery,
@@ -6,35 +7,11 @@
 
 /* ================= SUPABASE CONFIGURATION ================= */
 const SUPABASE_URL = "https://txqqfiphdsuedwcrvjjs.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_vAl9_2mj6xGgSpROT9nRfA_wFGxIC-R";
 
-/*
-  Supabase publishable keys are NOT JWTs.
-  The client library may otherwise send the key as:
-      Authorization: Bearer sb_publishable_...
-  For a publishable key, send it in the apikey header only.
-  Keep a real user JWT Authorization header untouched if one exists.
-*/
-function supabasePublicFetch(input, init = {}) {
-  let sourceHeaders = init.headers;
+// Public anon key. Never use service_role/secret in frontend code.
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4cXFmaXBoZHN1ZWR3Y3J2ampzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY1OTIzOTQsImV4cCI6MjA5MjE2ODM5NH0.csgtDlFliEZzNgntm3IT99IEOXFjHTV3xqFP_3DJNWc";
 
-  if (!sourceHeaders && typeof Request !== "undefined" && input instanceof Request) {
-    sourceHeaders = input.headers;
-  }
-
-  const headers = new Headers(sourceHeaders || undefined);
-  const authorization = headers.get("Authorization");
-  const publishableBearer = `Bearer ${SUPABASE_PUBLISHABLE_KEY}`;
-
-  if (authorization === publishableBearer) {
-    headers.delete("Authorization");
-  }
-
-  return fetch(input, {
-    ...init,
-    headers
-  });
-}
+console.info("Aden Platform script loaded: v2026.12.13.1");
 
 /* ================= TRANSLATIONS ================= */
 const adenTranslations = {
@@ -177,16 +154,13 @@ document.addEventListener("DOMContentLoaded", () => {
   let previewObjectUrl = null;
   let supabaseClient = null;
 
-  /* Create the Supabase client using the browser-safe publishable key. */
+  /* Create the Supabase client with the public anon key using default headers. */
   if (window.supabase && typeof window.supabase.createClient === "function") {
     try {
       supabaseClient = window.supabase.createClient(
         SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY,
+        SUPABASE_ANON_KEY,
         {
-          global: {
-            fetch: supabasePublicFetch
-          },
           auth: {
             persistSession: false,
             autoRefreshToken: false,
